@@ -206,6 +206,7 @@ export default function PlanScreen() {
             values={formData}
             onChange={handleFormChange}
             onSubmit={handleGeneratePlan}
+            onClose={() => setShowForm(false)} 
           />
         ) : (
           <>

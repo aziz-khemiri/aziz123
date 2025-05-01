@@ -38,7 +38,7 @@ export const getWorkoutPlan = async (userId: string) => {
 // Generate new workout plan
 export const generateWorkoutPlan = async (planData: any) => {
   try {
-    const response = await aiApi.post('/api/plan/generate', planData);
+    const response = await aiApi.post('api/plan/generate', planData);
     return response.data;
   } catch (error: any) {
     throw new Error(error.response?.data?.message || 'Failed to generate workout plan');

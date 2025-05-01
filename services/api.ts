@@ -2,8 +2,8 @@ import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // API URLs
-export const API_BASE_URL = 'https://chubby-foxes-watch.loca.lt/api';
-export const API_AI_URL = 'http://127.0.0.1:8000';
+export const API_BASE_URL = 'https://brown-baboons-glow.loca.lt/api';
+export const API_AI_URL = 'https://wicked-things-own.loca.lt';
 
 // Create axios instances for our different API services
 export const mainApi = axios.create({

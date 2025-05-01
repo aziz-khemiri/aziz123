@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter, useSegments } from 'expo-router';
-import { loginUser, registerUser, requestPasswordReset } from '@/services/auth';
+import { loginUser, logoutUser, registerUser, requestPasswordReset } from '@/services/auth';
 
 // Define user type based on the provided API response
 export interface User {
@@ -121,7 +121,26 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setIsLoading(false);
     }
   };
-
+  const logout = async () => {
+    setIsLoading(true);
+    try {
+      if (token) {
+        await logoutUser(token);        // <-- call API
+      }
+      // clear storage
+      await AsyncStorage.removeItem('@health_app_user');
+      await AsyncStorage.removeItem('@health_app_token');
+      // reset context
+      setUser(null);
+      setToken(null);
+      // redirect
+      router.replace('/(auth)/login');
+    } catch (err) {
+      console.error('Logout error', err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
   const signup = async (userData: any) => {
     setIsLoading(true);
     setError(null);
@@ -138,21 +157,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const logout = async () => {
-    setIsLoading(true);
-    
-    try {
-      await AsyncStorage.removeItem('@health_app_user');
-      await AsyncStorage.removeItem('@health_app_token');
-      setUser(null);
-      setToken(null);
-      router.replace('/onboarding');
-    } catch (error) {
-      console.error('Error during logout:', error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+ 
 
   const forgotPassword = async (email: string) => {
     setIsLoading(true);

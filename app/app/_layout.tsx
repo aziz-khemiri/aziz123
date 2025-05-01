@@ -1,12 +1,14 @@
 import React from 'react';
 import { Stack } from 'expo-router';
 import { useTheme } from '@/context/ThemeContext';
-
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { Slot } from 'expo-router';
 export default function AppLayout() {
   const { actualTheme } = useTheme();
   const isDark = actualTheme === 'dark';
 
   return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
     <Stack
       screenOptions={{
         headerShown: false,
@@ -18,5 +20,7 @@ export default function AppLayout() {
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="profile" options={{ presentation: 'modal' }} />
     </Stack>
+
+    </GestureHandlerRootView>
   );
 }

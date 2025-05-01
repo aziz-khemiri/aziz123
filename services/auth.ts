@@ -36,7 +36,7 @@ export const requestPasswordReset = async (email: string) => {
 export const getProfile = async (token: string) => {
   try {
     const response = await mainApi.get('/profile', {
-      headers: { orization: `Bearer ${token}` },
+      headers: { Authorization: `Bearer ${token}` },
     });
     return response.data;
   } catch (error: any) {
@@ -48,7 +48,7 @@ export const getProfile = async (token: string) => {
 export const updateProfile = async (token: string, userData: any) => {
   try {
     const response = await mainApi.put('/profile', userData, {
-      headers: { orization: `Bearer ${token}` },
+      headers: { Authorization: `Bearer ${token}` },
     });
     return response.data;
   } catch (error: any) {
@@ -62,7 +62,6 @@ export const updateProfile = async (token: string, userData: any) => {
 export const uploadProfileImage = async (token: string, imageUri: string) => {
   try {
     const formData = new FormData();
-
     const filename = imageUri.split('/').pop() || 'photo.jpg';
     const match = /\.(\w+)$/.exec(filename);
     const type = match ? `image/${match[1]}` : 'image/jpeg';
@@ -73,15 +72,29 @@ export const uploadProfileImage = async (token: string, imageUri: string) => {
       type,
     } as any);
 
-    const response = await mainApi.post('/upload-profile-image', formData, {
+    const response = await mainApi.post('/profile/upload', formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
-        orization: `Bearer ${token}`,
+        Authorization: `Bearer ${token}`,
       },
     });
 
     return response.data;
   } catch (error: any) {
     throw new Error(error.response?.data?.message || 'Failed to upload image');
+  }
+};
+
+// Logout
+export const logoutUser = async (token: string) => {
+  try {
+    const response = await mainApi.post(
+      '/logout',
+      {},
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+    return response.data;
+  } catch (error: any) {
+    throw new Error(error.response?.data?.message || 'Logout failed');
   }
 };

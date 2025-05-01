@@ -7,7 +7,7 @@ import { useColorScheme } from 'react-native';
 import { useFrameworkReady } from '@/hooks/useFrameworkReady';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { AuthProvider } from '@/context/AuthContext';
-
+import { Slot } from 'expo-router';
 export default function RootLayout() {
   useFrameworkReady();
   const colorScheme = useColorScheme();
@@ -38,7 +38,9 @@ export default function RootLayout() {
           <Stack.Screen name="(app)" options={{ gestureEnabled: false }} />
           <Stack.Screen name="+not-found" />
         </Stack>
+    
         <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
+        <Slot/>
       </AuthProvider>
     </ThemeProvider>
   );
